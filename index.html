@@ -3,16 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="東海（愛知・岐阜・三重）の店頭と全国の大型のポケモンカード抽選を、締切が近い順に並べた一覧。応募済みにチェックを付けると、締切後も当落と購入期間まで追える。県で絞り込み、店名・商品名で探せる。抽選カレンダー、チェックリスト。">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="ポケカ抽選">
 <meta property="og:title" content="東海ポケカ抽選チェック">
 <meta property="og:description" content="東海（愛知・岐阜・三重）の店頭と全国の大型のポケモンカード抽選を、締切が近い順に並べた一覧。応募済みにチェックを付けると、締切後も当落と購入期間まで追える。県で絞り込み、店名・商品名で探せる。抽選カレンダー、チェックリスト。">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://noukin-n.github.io/tokai-pokeca/">
+<meta property="og:image" content="https://noukin-n.github.io/tokai-pokeca/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>東海ポケカ抽選チェック</title>
+<meta name="description" content="東海（愛知・岐阜・三重）の店頭と全国の大型のポケモンカード抽選を、締切が近い順に並べた一覧。応募済みにチェックを付けると、締切後も当落と購入期間まで追える。県で絞り込み、店名・商品名で探せる。抽選カレンダー、チェックリスト。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
-<link rel="stylesheet" href="app.css?v=e01f3198">
+<link rel="stylesheet" href="app.css?v=d8f05dfc">
 </head>
 <body style="margin:0">
 <div class="wrap">
@@ -37,9 +43,15 @@
   <main id="list"></main>
   <p class="empty" id="empty" hidden>表示できる抽選はありません。</p>
 
+  <details class="backup install">
+    <summary>ホーム画面に置く（アイコンからすぐ開けます）</summary>
+    <p>iPhone は、Safari で開いて共有ボタン →「ホーム画面に追加」。Android は、Chrome のメニュー →「ホーム画面に追加」。X のアプリ内で見ているときは、先に Safari や Chrome で開き直してください。</p>
+    <p>付けたチェックは、アイコンから開いたページに移らないことがあります。先に下の「チェックの控え」でコードを作り、アイコンから開いたページで戻してください。</p>
+  </details>
+
   <details class="backup" id="backup">
     <summary>チェックの控え（引き継ぎコード）</summary>
-    <p>チェックは、開いたアプリ（Safari・X のアプリ内など）ごとに保存されます。しばらく開かないと、ブラウザが消すことがあります。コードを作ってメモに貼っておけば、ここから戻せます。別のスマホへの引き継ぎにも使えます。</p>
+    <p>チェックは、開いたアプリ（Safari・X のアプリ内・ホーム画面のアイコンなど）ごとに保存されます。しばらく開かないと、ブラウザが消すことがあります。コードを作ってメモに貼っておけば、ここから戻せます。別のスマホへの引き継ぎにも使えます。</p>
     <div class="row">
       <button type="button" class="btn primary" id="code-make">コードを作ってコピー</button>
       <span class="msg" id="code-make-msg" role="status"></span>
@@ -61,6 +73,6 @@
 
 <script src="pkc_data.js?v=202612270956"></script>
 <script>window.CHECK_KEY = "pkc-check-v1";</script>
-<script src="app.js?v=e01f3198"></script>
+<script src="app.js?v=d8f05dfc"></script>
 </body>
 </html>

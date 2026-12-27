@@ -392,3 +392,9 @@ function tick() {
 }
 render();
 setInterval(tick, 60000);
+// ホーム画面のアイコンから開くと前の画面のまま戻るので、1時間以上たっていたら読み込み直して最新にする（2026-12-27〜。コードを貼りかけのときはしない）
+const loadedAt = Date.now();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - loadedAt > 3600000 && navigator.onLine
+      && !document.getElementById("code-in").value) location.reload();
+});

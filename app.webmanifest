@@ -1,0 +1,17 @@
+{
+ "name": "東海ポケカ抽選チェック",
+ "short_name": "ポケカ抽選",
+ "id": "index.html",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#11151c",
+ "theme_color": "#11151c",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

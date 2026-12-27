@@ -1,0 +1,17 @@
+{
+ "name": "東海ワンピカ抽選チェック",
+ "short_name": "ワンピカ抽選",
+ "id": "op.html",
+ "start_url": "op.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#11151c",
+ "theme_color": "#11151c",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
