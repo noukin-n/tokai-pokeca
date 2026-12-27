@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>東海ワンピカ抽選チェック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="app.css?v=e01f3198">
+</head>
+<body style="margin:0">
+<div class="wrap">
+  <header class="top">
+    <h1><span class="mark">東海ワンピカ抽選</span>チェック</h1>
+    <p class="meta">東海（愛知・岐阜・三重）の店頭と、全国の大型抽選（通販など）の受付中の一覧。応募済みにすると、締切後も当落と購入期間まで追えます（札の意味はページの下に）。　最終更新 <b>2026-12-25 08:56</b></p>
+  </header>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="表示の切り替え">
+      <button type="button" class="tab" role="tab" id="tab-open" aria-selected="true">受付中</button>
+      <button type="button" class="tab" role="tab" id="tab-wait" aria-selected="false">結果待ち<span class="n" id="wait-n" hidden></span></button>
+    </div>
+    <div class="progress">
+      <span class="count" id="count">0 <small>/ 0 応募済み</small></span>
+      <span class="meter" aria-hidden="true"><i id="meter"></i></span>
+    </div>
+    <div class="filters" role="group" aria-label="県で絞り込む" id="filters"></div>
+  </div>
+
+  <div id="alert"></div>
+  <main id="list"></main>
+  <p class="empty" id="empty" hidden>表示できる抽選はありません。</p>
+
+  <details class="backup" id="backup">
+    <summary>チェックの控え（引き継ぎコード）</summary>
+    <p>チェックは、開いたアプリ（Safari・X のアプリ内など）ごとに保存されます。しばらく開かないと、ブラウザが消すことがあります。コードを作ってメモに貼っておけば、ここから戻せます。別のスマホへの引き継ぎにも使えます。</p>
+    <div class="row">
+      <button type="button" class="btn primary" id="code-make">コードを作ってコピー</button>
+      <span class="msg" id="code-make-msg" role="status"></span>
+    </div>
+    <textarea id="code-out" rows="3" readonly hidden aria-label="引き継ぎコード"></textarea>
+    <textarea id="code-in" rows="3" placeholder="控えておいたコードをここに貼る" aria-label="戻すコード"></textarea>
+    <div class="row">
+      <button type="button" class="btn" id="code-load">このコードで戻す</button>
+      <span class="msg" id="code-load-msg" role="status"></span>
+    </div>
+  </details>
+
+  <footer>
+    <span>札：「取扱店は要確認」＝近くの店が対象か要確認。黄色の「情報元の確認」＝店・公式の告知は未確認（ボタンで出典へ）。</span>
+  </footer>
+</div>
+
+<script src="opc_data.js?v=202612250856"></script>
+<script>window.CHECK_KEY = "opc-check-v1";</script>
+<script src="app.js?v=e01f3198"></script>
+</body>
+</html>
