@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap">
-<link rel="stylesheet" href="app.css?v=d8f05dfc">
+<link rel="stylesheet" href="app.css?v=fab83fbe">
 </head>
 <body style="margin:0">
 <div class="wrap">
@@ -26,6 +26,21 @@
     <h1><span class="mark">東海ポケカ抽選</span>チェック</h1>
     <p class="meta">東海（愛知・岐阜・三重）の店頭と、全国の大型抽選（通販など）の受付中の一覧。応募済みにすると、締切後も当落と購入期間まで追えます（札の意味はページの下に）。　最終更新 <b>2026-12-28 14:58</b></p>
   </header>
+
+  <!-- アプリとして開いているとき（standalone）は app.css で隠す。2026-12-28 に一番下から移した（ご本人の希望。iPhone だけ確認済み） -->
+  <details class="backup install">
+    <summary>チェックを残すには「ホーム画面に追加」がおすすめ<small>押すとやり方が出ます</small></summary>
+    <p>URL から開くと、開いた場所（X のアプリ内・Safari など）ごとに別々に保存され、付けたチェックが消えることがあります。ホーム画面に追加してアプリのように使うと、次に開いたときもチェックが残り、当落や購入期間まで確認できます。</p>
+    <p><b>iPhone（確認済み）</b></p>
+    <ol>
+      <li>このページを Safari で開く（X のアプリ内で見ているときは、Safari で開き直す）</li>
+      <li>共有ボタン（□に↑の印。見当たらなければ「…」の中）を押す</li>
+      <li>「ホーム画面に追加」を選ぶ（「Webアプリとして開く」が出たらオンにする）</li>
+      <li>次からは、ホーム画面のアイコンから開く</li>
+    </ol>
+    <p><b>Android など（未確認）</b><br>Chrome のメニュー（︙）に「ホーム画面に追加」か「アプリをインストール」があれば、同じように使える見込みです。iPhone 以外では、チェックが残るかをまだ確かめられていません。</p>
+    <p>すでに付けたチェックは、アイコンから開いたページに移らないことがあります。先にページの下の「チェックの控え」でコードを作り、アイコンから開いたページで戻してください。</p>
+  </details>
 
   <div class="bar">
     <div class="tabs" role="tablist" aria-label="表示の切り替え">
@@ -42,12 +57,6 @@
   <div id="alert"></div>
   <main id="list"></main>
   <p class="empty" id="empty" hidden>表示できる抽選はありません。</p>
-
-  <details class="backup install">
-    <summary>ホーム画面に置く（アイコンからすぐ開けます）</summary>
-    <p>iPhone は、Safari で開いて共有ボタン →「ホーム画面に追加」。Android は、Chrome のメニュー →「ホーム画面に追加」。X のアプリ内で見ているときは、先に Safari や Chrome で開き直してください。</p>
-    <p>付けたチェックは、アイコンから開いたページに移らないことがあります。先に下の「チェックの控え」でコードを作り、アイコンから開いたページで戻してください。</p>
-  </details>
 
   <details class="backup" id="backup">
     <summary>チェックの控え（引き継ぎコード）</summary>
@@ -73,6 +82,6 @@
 
 <script src="pkc_data.js?v=202612281458"></script>
 <script>window.CHECK_KEY = "pkc-check-v1";</script>
-<script src="app.js?v=d8f05dfc"></script>
+<script src="app.js?v=fab83fbe"></script>
 </body>
 </html>

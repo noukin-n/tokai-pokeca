@@ -113,7 +113,12 @@ details p { margin: 6px 0 0; overflow-wrap: anywhere; }
 
 .backup { margin-top: 28px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); font-size: 14px; }
 .backup + .backup { margin-top: 12px; }
-@media (display-mode: standalone) { .install { display: none; } .install + .backup { margin-top: 28px; } }
+/* 「ホーム画面に追加」の案内（ページの上。2026-12-28〜）。アプリとして開いているときは出さない */
+.backup.install { margin-top: 14px; padding: 10px 14px; border: 2px solid var(--spark); }
+.install summary small { margin-left: 8px; font-weight: 500; font-size: 12px; color: var(--muted); }
+.install p b { color: var(--fg); }
+.install ol { margin: 4px 0 0; padding-left: 1.6em; color: var(--fg); font-size: 13px; }
+@media (display-mode: standalone) { .install { display: none; } }
 .backup summary { font-weight: 700; color: var(--fg); }
 .backup p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
 .backup textarea { display: block; width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 13px/1.4 ui-monospace, Menlo, monospace; resize: vertical; overflow-wrap: anywhere; }
