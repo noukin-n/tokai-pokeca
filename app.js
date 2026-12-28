@@ -77,9 +77,24 @@ function details(it) {
   return det;
 }
 
+// ホーム画面に追加したアプリとして開いているか（2026-12-28〜）
+const IS_APP = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+// 応募ページをアプリだけに出す抽選（appOnly）で、ブラウザから開いているとき：代わりに、上の「ホーム画面に追加」の案内を開くボタンを出す
+function appOnlyButton() {
+  const b = el("button", "btn", "応募ページはアプリから（追加のしかた）");
+  b.type = "button";
+  b.addEventListener("click", () => {
+    const d = document.querySelector(".install");
+    d.open = true;
+    d.scrollIntoView({ block: "start" });
+  });
+  return b;
+}
+
 function links(it) {
   const box = el("div", "links");
-  if (it.applyUrl) box.append(link("btn primary", it.kind === "X" ? "応募ポストへ" : (it.kind === "店頭" && !it.lp) ? "応募ページ（店内で開く）" : "応募ページへ", it.applyUrl));
+  if (it.applyUrl && it.appOnly && !IS_APP) box.append(appOnlyButton());
+  else if (it.applyUrl) box.append(link("btn primary", it.kind === "X" ? "応募ポストへ" : (it.kind === "店頭" && !it.lp) ? "応募ページ（店内で開く）" : "応募ページへ", it.applyUrl));
   // アプリ抽選の「アプリ内（…）」は応募ボタンの場所に出すと違和感があるので出さない（2026-12-02 ユーザーの希望。応募方法は札と「応募方法・条件」に出る）
   else if (it.applyText && it.kind !== "アプリ") box.append(el("span", "instore", it.applyText));
   if (it.sourceUrl && it.sourceUrl !== it.applyUrl) box.append(link("btn", "店舗の告知", it.sourceUrl));
