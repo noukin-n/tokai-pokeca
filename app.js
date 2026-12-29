@@ -18,7 +18,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catc
 const toDate = a => a ? new Date(a[0], a[1] - 1, a[2], a[3] ?? 0, a[4] ?? 0) : null;
 // データは false・空の項目と pref を省いている（2026-11-18〜）。ここで補う
 const items = DATA.items.map(it => ({ applyUrl: "", applyText: "", method: "", prefNote: "", sourceUrl: "", ...it,
-  pref: it.pref || (it.prefs || []).join("・"), at: new Date(it.y, it.m - 1, it.d, it.hh, it.mm), annDate: toDate(it.annAt), buyEndDate: toDate(it.buyEnd) }))
+  pref: it.pref || (it.prefs || []).join("・"), at: new Date(it.y, it.m - 1, it.d, it.hh, it.mm), annDate: toDate(it.annAt), buyEndDate: toDate(it.buyEnd), openDate: toDate(it.openAt) }))
   .sort((a, b) => a.at - b.at);
 
 function dayDiff(d, now) {
@@ -152,7 +152,14 @@ function openCard(it) {
   l1.append(el("span", "time" + (it.hasTime ? "" : " notime"), it.hasTime ? `${pad(it.hh)}:${pad(it.mm)}〆` : "時刻の記載なし"));
   // 今日〆で時刻が分かっているものは残り時間を出す（2026-11-14〜）
   const now = new Date();
-  if (it.hasTime && !done && dayDiff(it.at, now) === 0) {
+  // 受付がまだ始まっていない抽選（2026-12-29〜）。始まる時刻になったら tick が作り直して消える
+  const notYet = it.openDate && it.openDate > now;
+  if (notYet) {
+    const h = it.openAt[3] || it.openAt[4] ? `${it.openDate.getHours()}:${pad(it.openDate.getMinutes())}` : "";
+    const day = dayDiff(it.openDate, now) === 0 ? "今日" : `${it.openAt[1]}/${it.openAt[2]} `;
+    l1.append(el("span", "tag soon", `${day}${h}から受付`));
+  }
+  if (it.hasTime && !done && !notYet && dayDiff(it.at, now) === 0) {
     const s = el("span", "left", leftText(it.at, now));
     s.dataset.at = String(it.at.getTime());
     l1.append(s);
@@ -402,7 +409,7 @@ document.getElementById("code-load").addEventListener("click", () => {
 let lastRender = new Date();
 function tick() {
   const now = new Date();
-  if (dayDiff(lastRender, now) !== 0 || items.some(it => it.at > lastRender && it.at <= now)) { render(); return; }
+  if (dayDiff(lastRender, now) !== 0 || items.some(it => (it.at > lastRender && it.at <= now) || (it.openDate > lastRender && it.openDate <= now))) { render(); return; }
   for (const s of document.querySelectorAll(".left[data-at]")) s.textContent = leftText(new Date(Number(s.dataset.at)), now);
 }
 render();

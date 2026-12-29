@@ -89,6 +89,7 @@ button.btn.win { background: var(--done); border-color: var(--done); color: var(
 .left { font-size: 12px; font-weight: 700; color: var(--urgent); font-variant-numeric: tabular-nums; }
 .tag { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 6px; color: var(--accent-ink); background: var(--muted); }
 .tag.Web { background: var(--web); } .tag.X { background: var(--x); color: var(--bg); } .tag.店頭 { background: var(--store); } .tag.アプリ { background: var(--app); } .tag.LivePocket { background: var(--lp); }
+.tag.soon { background: var(--soon); }
 .tag.chain { background: transparent; color: var(--soon); border: 1px solid var(--soon); padding: 0 7px; }
 .pref { font-size: 12px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
 .new { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--accent); }
